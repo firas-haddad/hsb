@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <link rel="manifest" href="manifest.json">
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حاسبة مواد الأبواب الحديد</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f4f2ee;--card:#fff;--tx:#1d1d1b;--mut:#6b6760;--ac:#c2410c;--bd:#ddd8cf;--in:#faf9f6;--ok:#15803d;--bad:#b91c1c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#161513;--card:#232220;--tx:#f0ede8;--mut:#a09b92;--ac:#fb923c;--bd:#3a3835;--in:#1b1a19;--ok:#4ade80;--bad:#f87171}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#161513;--card:#232220;--tx:#f0ede8;--mut:#a09b92;--ac:#fb923c;--bd:#3a3835;--in:#1b1a19;--ok:#4ade80;--bad:#f87171}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:14px}
+h1{font-size:21px;margin:6px 0 2px}h1+p{margin:0 0 12px;color:var(--mut);font-size:14px}
+section{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+h2{font-size:15px;margin:0 0 10px;color:var(--ac)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:13px;color:var(--mut)}
+input,select{width:100%;margin-top:3px;padding:9px;font-size:16px;border:1px solid var(--bd);border-radius:8px;background:var(--in);color:var(--tx);font-family:inherit}
+input[type=checkbox]{width:auto;margin:0 0 0 6px;vertical-align:middle}
+.ck{display:flex;align-items:center;color:var(--tx);padding-top:18px}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs button{flex:1;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--in);color:var(--tx);font:inherit;font-size:14px}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.row{display:grid;grid-template-columns:1fr 90px 70px 36px;gap:8px;margin-bottom:8px;align-items:end}
+.row button,.add{border:1px solid var(--bd);background:var(--in);color:var(--tx);border-radius:8px;padding:9px;font:inherit}
+.add{width:100%;color:var(--ac);font-weight:600}
+.hint{font-size:12px;color:var(--mut);margin:6px 0 0}
+.msg{padding:9px 11px;border-radius:8px;font-size:13px;margin-bottom:8px;background:rgba(194,65,12,.12)}
+.msg.bad{background:rgba(185,28,28,.14);color:var(--bad)}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.sum div{background:var(--in);border:1px solid var(--bd);border-radius:8px;padding:8px;text-align:center;font-size:12px;color:var(--mut)}
+.sum b{display:block;font-size:17px;color:var(--tx)}
+.sc{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:0}
+th,td{padding:10px 6px;border-bottom:1px solid var(--bd);text-align:right;vertical-align:middle}
+th{color:var(--mut);font-weight:700;font-size:13px;background:var(--in)}
+td{font-size:15px;font-weight:600}
+td:last-child{text-align:center}
+svg{width:100%;max-height:260px;display:block;margin:0 auto}
+.pr{width:100%;padding:12px;border:0;border-radius:10px;background:var(--ac);color:#fff;font:inherit;font-weight:600}
+.cb{padding:7px 0;border-bottom:1px solid var(--bd);font-size:14px}.bx{display:inline-block;width:14px;height:14px;border:1.5px solid var(--mut);border-radius:3px;margin-left:8px;vertical-align:middle}h3{font-size:14px;margin:12px 0 4px}.lg span{display:inline-flex;align-items:center;gap:4px;margin-left:12px;font-size:13px}.lg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+@media print{:root:not([data-theme="light"]),:root,:root[data-theme="dark"]{color-scheme:light;--bg:#fff;--card:#fff;--tx:#000;--mut:#444;--bd:#999;--in:#fff}.noprint,#cfg,#drawsec,#go{display:none}body.p-cut #order{display:none}body.p-order #cutsec{display:none}section{border:0}}
+[hidden]{display:none!important}
+.so{background:#0c2a1f;border:1px solid #16a34a;border-radius:14px;padding:6px 18px;color:#fff;line-height:1.9}.so p{margin:8px 0}.so b{color:#facc15}
+.wc{background:#fff;color:#111;border-radius:16px;padding:12px;margin-top:12px}.wc h3{text-align:center;font-size:20px;margin:6px 0 10px}.wc svg{max-height:none}.ch{display:inline-block;background:#eee;color:#222;border-radius:12px;padding:8px 14px;margin:5px;font-weight:700;border-right:8px solid #999;font-size:15px}
+</style></head><body><main>
+<h1>🔨 حاسبة مواد الحدادة</h1>
+<p>أدخل القياسات واختر التصميم وسيحسب لك المواد وعدد الأعواد.</p>
+<div class="tabs"><button id="tabD" class="on" type="button">🚪 باب</button><button id="tabS" type="button">🪜 درج</button></div>
+<div id="cfg">
+<section><h2>١) قياسات الباب</h2>
+<div class="g">
+<label>العرض الكلي (سم)<input id="W" type="text" inputmode="decimal" placeholder="300"></label>
+<label>الارتفاع (سم)<input id="H" type="text" inputmode="decimal" placeholder="170"></label>
+<label>عدد الفردات<select id="L"><option value="1">فردة واحدة</option><option value="2" selected>فردتين</option></select></label>
+<label>بوري الإطار<select id="fr"></select></label>
+<label>قواطع أفقية (لكل فردة)<input id="rails" type="text" inputmode="numeric" placeholder="1"></label>
+<label>نقص من الجوانب (سم، لكل جانب)<input id="sc" type="text" inputmode="decimal" placeholder="1.5"></label>
+<label>نقص من المنتصف (سم)<input id="cc" type="text" inputmode="decimal" placeholder="2"></label>
+<label>نقص من الأعلى (سم)<input id="ct" type="text" inputmode="decimal" placeholder="0.5"></label>
+<label>نقص من الأسفل (سم)<input id="cb" type="text" inputmode="decimal" placeholder="2"></label>
+<p class="hint" style="grid-column:1/-1;margin:0">القياس أعلاه هو فتحة الباب. يُنقص منه الجوانب والمنتصف (للفردتين فقط) ثم يُقسم، فيظهر قياس الفريم الصافي لكل فردة.</p>
+<label>واجهة بوري الإطار<select id="wf"><option value="w">العريضة للأمام</option><option value="n">الرفيعة للأمام</option></select></label>
+<label class="ck"><input id="m45" type="checkbox" checked>قص الإطار زاوية 45°</label>
+</div></section>
+<section><h2>٢) بواري وجه الباب</h2>
+<div class="g">
+<label>اتجاه البواري<select id="dir"><option value="v">عامودي ↕</option><option value="h">أفقي ↔</option></select></label>
+<label>بوري المنتصف (الرئيسي)<select id="cs"></select></label>
+<label>واجهة بوري المنتصف<select id="wp"><option value="w">العريضة للأمام</option><option value="n">الرفيعة للأمام</option></select></label>
+<label>طريقة المسافة<select id="gm"><option value="a">متساوي حتى يمتلئ الفريم (الأقرب للمطلوب)</option><option value="f">مسافة ثابتة تماماً (الباقي عند الحواف)</option></select></label>
+<label>المسافة المطلوبة (سم)<input id="gap" type="text" inputmode="decimal" placeholder="3"></label>
+<label>موضع البوري<select id="place"><option value="i">داخل الفريم</option><option value="f">على الواجهة (فوق الفريم)</option></select></label>
+<label>بروز من الأعلى (سم)<input id="pt" type="text" inputmode="decimal" placeholder="5"></label>
+<label>بروز من الأسفل (سم)<input id="pb" type="text" inputmode="decimal" placeholder="5"></label>
+<label class="ck" style="padding-top:0;grid-column:1/-1"><input id="nc" type="checkbox">بدون بوري في المنتصف (التقاء الفردتين إطار فقط، للفردتين)</label>
+<label class="ck" style="padding-top:0;grid-column:1/-1"><input id="fl" type="checkbox">البواري ملاصقة للإطار عند الحواف (يمتلئ الفريم)</label>
+<p class="hint" style="grid-column:1/-1">في الأفقي البواري تنام بالعرض لكل فردة، ويبقى بوري المنتصف عامودي بالنص يغطي الفاصل بين الفردتين فقط.</p>
+</div>
+<div>
+<label class="ck" style="padding:10px 0"><input id="endm" type="checkbox" checked>ينتهي النمط بالبوري الرئيسي عند الحافة</label>
+<p class="hint" style="margin:0 0 6px">النمط المتكرر من المنتصف نحو الأطراف. لكل نوع بوري اختر الوجه: عريض أو رفيع.</p>
+<div id="rows"></div>
+<button class="add" type="button" id="addr">+ إضافة نوع بوري آخر</button>
+</div></section>
+<section><h2>٣) الإكسسوارات والقص</h2>
+<div class="g">
+<label>مفصلات لكل فردة<input id="hp" type="text" inputmode="numeric" placeholder="3"></label>
+<label>طول العود (سم)<input id="sl" type="text" inputmode="decimal" placeholder="600"></label>
+<label>سماكة قرص القص (سم)<input id="kerf" type="text" inputmode="decimal" placeholder="0.3"></label>
+<label>مقابض<input id="hd" type="text" inputmode="numeric" placeholder="1"></label>
+</div></section>
+</div>
+<div id="cfgS" hidden>
+<section><div class="g" style="grid-template-columns:1fr">
+<label>الارتفاع الكلي (سم)<input id="stH" type="text" inputmode="decimal" placeholder="400"></label>
+<label>الطول المتوفر (سم)<input id="stL" type="text" inputmode="decimal" placeholder="450"></label>
+<label>ارتفاع الباية<select id="stR"><option value="14">14 سم</option><option value="15">15 سم</option><option value="16">16 سم</option><option value="17">17 سم</option><option value="18" selected>18 سم</option><option value="19">19 سم</option><option value="20">20 سم</option></select></label>
+<label>اكو استراحة؟<select id="stP"><option value="n">لا - درج مستمر</option><option value="y">نعم - مع استراحة</option></select></label>
+<div id="stPx" hidden><label>مكان الاستراحة<select id="stPP"><option value="m">منتصف الدرج</option><option value="f">في أول الدرج (على الأرض)</option><option value="l">في آخر الدرج (على الارتفاع الكامل)</option></select></label><label>طول الاستراحة (سم)<input id="stPL" type="text" inputmode="decimal" placeholder="100"></label></div>
+</div></section>
+</div>
+<button class="pr" id="go" type="button" style="margin-bottom:12px">🧮 احسب</button>
+<section id="stairout" hidden><div id="stres"></div></section>
+<section id="drawsec"><h2>الرسم</h2><div id="draw"></div></section>
+<section id="order"><h2>📋 ورقة طلب المواد - أعواد فقط</h2><div id="msgs"></div><div class="sum" id="sum"></div>
+<div class="sc"><table><thead><tr><th>البوري</th><th>القص المطلوب</th><th>عدد الأعواد</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="hint">هاي الورقة للمحل فقط: تاخذها وتطلب الأعواد بنفس العدد. تفاصيل القص الكاملة موجودة بورقة القص بالأسفل.</p>
+<button class="pr noprint" onclick="pr('order')">🖨️ طباعة ورقة الطلب</button></section>
+<section id="cutsec"><h2>✂️ ورقة القص</h2><div id="cut"></div><button class="pr noprint" style="margin-top:10px" onclick="pr('cut')">🖨️ طباعة ورقة القص</button></section>
+</main>
+<script>
+var DIM=[2,3,4,5,6,8,10,12,15,20],SZ=[];DIM.forEach(function(a,i){DIM.slice(i).forEach(function(b){SZ.push([a,b])})});
+function ix(a,b){for(var i=0;i<SZ.length;i++)if(SZ[i][0]==a&&SZ[i][1]==b)return i;return 0}
+var $=function(i){return document.getElementById(i)};
+var COL=['#c2410c','#2563eb','#16a34a','#9333ea','#ca8a04','#0891b2','#db2777','#65a30d','#dc2626','#475569'];for(var q=10;q<SZ.length;q++)COL.push('hsl('+(q*47%360)+',65%,50%)');
+function opts(sel){return SZ.map(function(s,i){return '<option value="'+i+'"'+(i==sel?' selected':'')+'>'+s[0]+'×'+s[1]+'</option>'}).join('')}
+$('fr').innerHTML=opts(ix(4,4));$('cs').innerHTML=opts(ix(2,4));
+function addRow(sz,n,w){
+  var d=document.createElement('div');d.className='row';
+  d.innerHTML='<label>المقاس<select class="rs">'+opts(sz)+'</select></label><label>الوجه<select class="ro"><option value="w"'+(w!=='n'?' selected':'')+'>عريض</option><option value="n"'+(w==='n'?' selected':'')+'>رفيع</option></select></label><label>العدد<input class="rn" type="text" inputmode="numeric" value="'+n+'"></label><button type="button">✕</button>';
+  d.querySelector('button').onclick=function(){d.remove()};$('rows').appendChild(d)
+}
+addRow(ix(2,2),2,'w');addRow(ix(2,4),1,'n');
+$('addr').onclick=function(){addRow(ix(2,6),2,'w')};
+$('go').onclick=function(){(app=='s'?calcS:calc)();(app=='s'?$('stairout'):$('drawsec')).scrollIntoView({behavior:'smooth'})};
+function pack(ps,SL,k){var bars=[],rest=[];ps.forEach(function(p){if(p>SL){var n=Math.floor(p/SL+1e-9),r=p-n*SL;for(var i=0;i<n;i++)bars.push({r:0,u:[SL],j:p});if(r>0.05)rest.push(r)}else rest.push(p)});rest.sort(function(a,b){return b-a});rest.forEach(function(p){var b=bars.filter(function(x){return x.r>=p})[0];if(!b){b={r:SL,u:[]};bars.push(b)}b.r-=p+k;b.u.push(p)});return bars}
+function r1(x){return Math.round(x*10)/10}
+function cutBlock(i,bars,k,ps,isFrame45){var h='<h3>بوري '+SZ[i][0]+'×'+SZ[i][1]+' — '+bars.length+' عود'+(isFrame45?' <span style="color:#c2410c">✂️ قص 45° من الطرفين للإطار</span>':'')+'</h3>'+(bars.some(function(b){return b.j})?'<p class="hint">⚠️ بعض القطع أطول من العود، فتُلحم من عودين أو أكثر.</p>':'');bars.forEach(function(b,n){var c={};b.u.forEach(function(x){var t=r1(x);c[t]=(c[t]||0)+1});h+='<div class="cb"><span class="bx"></span><b>عود '+(n+1)+':</b> '+Object.keys(c).sort(function(a,z){return z-a}).map(function(t){return c[t]+'×'+t}).join(' + ')+(b.j?' <small>(جزء من قطعة '+r1(b.j)+' سم، تُلحم)</small></div>':' <small>(متبقي '+r1(Math.max(0,b.r+k))+' سم)</small></div>')});var tc={},tn=0;ps.forEach(function(x){var t=r1(x);tc[t]=(tc[t]||0)+1;tn++});return h+'<div class="cb" style="font-weight:700">المجموع: '+tn+' قطعة ('+Object.keys(tc).sort(function(a,z){return z-a}).map(function(t){return tc[t]+'×'+t}).join(' + ')+')</div>'}
+function calc(){
+var W=+$('W').value,H=+$('H').value,L=+$('L').value,fr=+$('fr').value,rails=+$('rails').value||0,wide=$('wp').value=='w';
+var SL=+$('sl').value||600,k=$('kerf').value.trim()===''?0.3:+$('kerf').value;
+var m45=$('m45').checked;var isH=$('dir').value=='h';
+function faceObj(o){return o.w?SZ[o.i][1]:SZ[o.i][0]}
+var cv=function(id){return +$(id).value||0};var sc=cv('sc'),cc=L==2?cv('cc'):0,ct=cv('ct'),cb=cv('cb');var W0=W,H0=H;W=W0-2*sc-cc;H=H0-ct-cb;
+var f=$('wf').value=='w'?SZ[fr][1]:SZ[fr][0],leafW=W/L,inner=leafW-2*f,innerH=H-2*f,msgs=[],seq=[];
+if(!(W>0&&H>0&&+$('gap').value>0)){$('draw').innerHTML=$('sum').innerHTML=$('tb').innerHTML=$('cut').innerHTML='';$('msgs').innerHTML='<div class="msg">أدخل عرض الباب وارتفاعه والمسافة بين البواري ثم اضغط احسب.</div>';return}
+var ci=+$('cs').value,g=+$('gap').value||1,cyc=[],em=$('endm').checked;
+document.querySelectorAll('#rows .row').forEach(function(r){var si=+r.querySelector('.rs').value,c=+r.querySelector('.rn').value||0,w=r.querySelector('.ro').value=='w';for(var i=0;i<c;i++)cyc.push({i:si,w:w})});
+if(!cyc.length){cyc=[{i:ci,w:wide}];if(document.querySelectorAll('#rows .row').length)msgs.push('⚠️ لم تكتب عدد البواري لكل نوع في النمط، فاعتُمد بوري المنتصف فقط.')}
+var centerObj={i:ci,w:wide};
+var gen=function(avail,first){var list=[],used=0,q=0,p;if(first){p=faceObj(centerObj);if(used+2*g+p<=avail){list.push(centerObj);used+=g+p}}
+while(q<300){var t=cyc[q%cyc.length];p=faceObj(t);if(used+g+p>avail)break;list.push(t);used+=g+p;q++}
+while(em&&cyc.indexOf(centerObj)>-1&&list.length&&list[list.length-1].i!=ci)list.pop();return list};
+var groups,fl=$('fl').checked,cont=L==2&&$('place').value=='f'&&!isH,nc=L==2&&$('nc').checked,cw0=nc?0:faceObj(centerObj),fxm=$('gm').value=='f',cl=[];
+var pick=function(avail,o){var all=[],q,k,sum=0,best=0,g0;for(q=0;q<300;q++)all.push(cyc[q%cyc.length]);for(k=0;k<=all.length;k++){if(k>0)sum+=faceObj(all[k-1]);if(k+o<0.5)continue;g0=(avail-sum)/(k+o);if(g0<g-0.001)break;if(em&&k>0&&cyc.some(function(x){return x.i==ci})&&all[k-1].i!=ci)continue;best=k}return all.slice(0,best)};
+var pl=function(a,o){return fxm?gen(a,false):pick(a,o)};
+if(isH){
+  // FIX: horizontal pipes are ONLY from pattern (cyc), centre pipe is NOT a horizontal pipe
+  var fullH = pl(innerH, fl?-1:1);
+  groups = []; for(var li2=0;li2<L;li2++) groups.push(fullH.slice());
+} else if(L==1){var rt=pl((inner-cw0)/2,fl?0:1);groups=[rt.slice().reverse().concat([centerObj],rt)]}
+else if(cont){cl=pl(leafW+cc/2-f-cw0/2,nc?(fl?-0.5:0.5):(fl?0:1));groups=[[],[]]}
+else{var ls=pl(inner,fl?-1:1);groups=[ls.slice().reverse(),ls]}
+groups.forEach(function(x){seq=seq.concat(x)});if(cont)seq=seq.concat(cl,cl);
+if(L==2&&!isH&&seq.length%2)msgs.push('عدد البواري فردي، فيفضّل عدد زوجي ليتساوى توزيع الفردتين.');
+var mat={},add=function(i,len,c){(mat[i]=mat[i]||[]);for(var q=0;q<c;q++)mat[i].push(len)};
+var svg='',sf='',sr='',sp='',used={},fx=$('gm').value=='f',egl=0,scp='';var fac=$('place').value=='f',pt=fac?Math.max(0,+$('pt').value||0):0,pb=fac?Math.max(0,+$('pb').value||0):0;var py=fac?-pt:(pt>0?-pt:f),pe=fac?H+pb:(pb>0?H+pb:H-f),ph=pe-py;
+var gaps=[],bad=false;
+groups.forEach(function(gr,li){var ox=sc+li*cc,s0=sf.length,s1=sr.length,s2=sp.length;
+var avail=isH?innerH:inner;
+var sum=gr.reduce(function(a,o){return a+faceObj(o)},0),gp=fx?g:(fl?(gr.length>1?(avail-sum)/(gr.length-1):0):(avail-sum)/(gr.length+1)),eg=fx?(avail-sum-(gr.length-1)*g)/2:(fl?0:gp);if(!cont){gaps.push(gp);egl=eg}if(Math.min(gp,eg)<0)bad=true;
+var x=li*leafW+f+eg;sf+='<rect x="'+(li*leafW+f/2)+'" y="'+(f/2)+'" width="'+(leafW-f)+'" height="'+(H-f)+'" fill="none" stroke="#8a8478" stroke-width="'+f+'"/>';
+if(m45){var bx=li*leafW;sf+='<line x1="'+bx+'" y1="0" x2="'+(bx+f)+'" y2="'+f+'" stroke="#8a8478" stroke-width="1.5"/><line x1="'+(bx+leafW)+'" y1="0" x2="'+(bx+leafW-f)+'" y2="'+f+'" stroke="#8a8478" stroke-width="1.5"/><line x1="'+bx+'" y1="'+H+'" x2="'+(bx+f)+'" y2="'+(H-f)+'" stroke="#8a8478" stroke-width="1.5"/><line x1="'+(bx+leafW)+'" y1="'+H+'" x2="'+(bx+leafW-f)+'" y2="'+(H-f)+'" stroke="#8a8478" stroke-width="1.5"/>'}
+for(var q=1;q<=rails;q++){var ry=H*q/(rails+1);sr+='<rect x="'+(li*leafW+f)+'" y="'+(ry-f/2)+'" width="'+inner+'" height="'+f+'" fill="#8a8478"/>'}
+if(isH){
+  var hx = fac ? (li*leafW - pt) : (li*leafW + f);
+  var hw = fac ? (leafW + pt + pb) : inner;
+  var hy = f + eg;
+  gr.forEach(function(o){var w=faceObj(o);sp+='<rect x="'+hx+'" y="'+hy+'" width="'+hw+'" height="'+w+'" fill="'+COL[o.i]+'"/>';used[o.i]=1;hy+=w+gp;add(o.i,hw,1)});
+} else {
+  gr.forEach(function(o){var w=faceObj(o);sp+='<rect x="'+x+'" y="'+py+'" width="'+w+'" height="'+ph+'" fill="'+COL[o.i]+'"/>';used[o.i]=1;x+=w+gp;add(o.i,ph,1)});
+}
+add(fr,H,2);
+if(m45){add(fr,leafW,2);if(rails>0)add(fr,leafW-2*f,rails)}else{add(fr,leafW-2*f,2+rails)}
+sf=sf.slice(0,s0)+'<g transform="translate('+ox+','+ct+')">'+sf.slice(s0)+'</g>';sr=sr.slice(0,s1)+'<g transform="translate('+ox+','+ct+')">'+sr.slice(s1)+'</g>';sp=sp.slice(0,s2)+'<g transform="translate('+ox+','+ct+')">'+sp.slice(s2)+'</g>'});
+if(cont){var ccx=sc+leafW+cc/2,half=leafW+cc/2-f-cw0/2,sm=0;cl.forEach(function(o){sm+=faceObj(o)});var cg=fxm?g:(half-sm)/Math.max(0.5,cl.length+(nc?(fl?-0.5:0.5):(fl?0:1)));gaps.push(cg);egl=half-sm-cl.length*cg;var xr=ccx+(nc?cg/2:cw0/2+cg),xl=ccx-(nc?cg/2:cw0/2+cg);cl.forEach(function(o){var w=faceObj(o);sp+='<rect x="'+xr+'" y="'+(py+ct)+'" width="'+w+'" height="'+ph+'" fill="'+COL[o.i]+'"/><rect x="'+(xl-w)+'" y="'+(py+ct)+'" width="'+w+'" height="'+ph+'" fill="'+COL[o.i]+'"/>';used[o.i]=1;add(o.i,ph,2);xr+=w+cg;xl-=w+cg})}
+if(L==2&&!nc){var cw=faceObj(centerObj),cy=fac?-pt:0,ch=(fac?H+pb:H)-cy;scp='<rect x="'+(sc+leafW+cc/2-cw/2)+'" y="'+(cy+ct)+'" width="'+cw+'" height="'+ch+'" fill="'+COL[ci]+'"/>';used[ci]=1;add(ci,ch,1);seq.push(centerObj)}
+svg='<rect x="0" y="0" width="'+W0+'" height="'+H0+'" fill="none" stroke="#8a8478" stroke-dasharray="4 3" stroke-width="1.5"/>'+(fac?sf+sr+sp:sp+sr+sf)+scp;
+var lg=Object.keys(used).map(function(i){return '<span><i style="background:'+COL[i]+'"></i>'+SZ[i][0]+'×'+SZ[i][1]+'</span>'}).join('');var NS='xmlns="http://www.w3.org/2000/svg"';
+$('draw').innerHTML='<div class="lg" style="margin-bottom:8px">'+lg+'</div><svg viewBox="-6 '+(-6-pt)+' '+(W0+12)+' '+(H0+12+pt+pb)+'" '+NS+'>'+svg+'</svg><p class="hint">تكبير المنتصف (80 سم) لترى فروق المقاسات</p><svg style="max-height:260px" viewBox="'+(W0/2-40)+' '+(-6-pt)+' 80 '+(70+pt+ct)+'" '+NS+'>'+svg+'</svg>';
+if(bad)msgs.push('⚠️ البواري لا تتسع في عرض الباب. قلّل العدد أو غيّر المقاسات.');
+var mg=Math.min.apply(null,gaps);if(!bad&&mg<1)msgs.push('المسافة بين البواري أقل من 1 سم.');
+if(fx&&!bad)msgs.push('المسافة ثابتة '+r1(g)+' سم بين البواري، والباقي عند الحافة '+r1(egl)+' سم من كل جهة.');if(m45)msgs.push('✂️ الإطار قص 45°: القطع الأفقية بطول الفردة كامل '+r1(leafW)+' سم، والعامودية بطول '+r1(H)+' سم.');if(isH)msgs.push('↔ بواري أفقية + بوري منتصف عامودي بالنص فقط.');msgs.unshift('📐 قياس الفردة الصافي (الفريم): '+r1(leafW)+' × '+r1(H)+' سم'+(L==2?' × 2 فردة':''));$('msgs').innerHTML=msgs.map(function(m){return '<div class="msg'+(m[0]=='⚠'?' bad':'')+'">'+m+'</div>'}).join('');
+var rows=[],totBars=0,pieces=0,cutHtml='';
+Object.keys(mat).forEach(function(i){var ps=mat[i],bars=pack(ps,SL,k),cnt={};ps.forEach(function(x){var t=r1(x);cnt[t]=(cnt[t]||0)+1});
+var det=Object.keys(cnt).sort(function(a,b){return b-a}).map(function(t){return cnt[t]+' × '+t+' سم'}).join('<br>');
+if(+i===fr&&m45)det+='<br><span style="color:#c2410c">✂️ قص 45°</span>';
+cutHtml+=cutBlock(i,bars,k,ps,(+i===fr&&m45));totBars+=bars.length;pieces+=ps.length;rows.push(['بوري '+SZ[i][0]+'×'+SZ[i][1],det,bars.length+' عود'])});
+$('sum').innerHTML='<div><b>'+seq.length+'</b>بوري</div><div><b>'+totBars+'</b>عود ('+SL/100+'م)</div><div><b>'+(isFinite(mg)?r1(mg):0)+'</b>سم المسافة بينها</div>';
+$('cut').innerHTML=cutHtml;$('tb').innerHTML=rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td><b>'+r[2]+'</b></td></tr>'}).join('')}
+function nd(s){return s.replace(/[\u0660-\u0669]/g,function(c){return c.charCodeAt(0)-1632}).replace(/[\u06F0-\u06F9]/g,function(c){return c.charCodeAt(0)-1776}).replace(/[\u066B\u060C,]/g,'.')}
+document.addEventListener('input',function(e){var t=e.target;if(t.tagName=='INPUT'&&t.type=='text'){var v=nd(t.value);if(v!==t.value)t.value=v}},true);
+var app='d';
+function setApp(a){app=a;$('cfg').hidden=a!='d';$('cfgS').hidden=a!='s';$('tabD').className=a=='d'?'on':'';$('tabS').className=a=='s'?'on':'';['drawsec','order','cutsec'].forEach(function(i){$(i).hidden=a=='s'});$('stairout').hidden=a!='s';['draw','sum','tb','cut','msgs','stres'].forEach(function(i){$(i).innerHTML=''});$('go').textContent=a=='s'?'📐 احسب التقسيم':'🧮 احسب'}
+$('tabD').onclick=function(){setApp('d')};$('tabS').onclick=function(){setApp('s')};
+$('stP').onchange=function(){$('stPx').hidden=this.value!='y'};
+function f2(x){return Math.round(x*100)/100}
+function f1(x){return x.toFixed(1)}
+function calcS(){
+var G=function(i){return +$(i).value||0},o=$('stres'),H=G('stH'),L=G('stL'),R=+$('stR').value;
+var bad=function(m){o.innerHTML='<div class="msg">'+m+'</div>'};
+if(!(H>0&&L>0)){bad('أدخل الارتفاع الكلي والطول المتوفر ثم اضغط احسب التقسيم.');return}
+var n=Math.max(1,Math.round(H/R)),r=H/n,yes=$('stP').value=='y'&&n>1,PL=yes?G('stPL'):0,n1=n;
+if(yes){if(!(PL>0)){bad('أدخل طول الاستراحة ثم اضغط احسب التقسيم.');return}var pp=$('stPP').value;n1=pp=='f'?0:pp=='l'?n:Math.max(1,Math.min(n-1,Math.round(n/2)))}
+var tr=yes?(L-PL)/(n1==n?n:n-1):L/n;if(!(tr>0)){bad('طول الاستراحة أكبر من الطول المتوفر.');return}
+var s=Math.sqrt(r*r+tr*tr),ch=n*s,w=[];
+if(tr<22)w.push('عرض الباية أقل من 22 سم، قد يكون الدرج ضيقاً.');if(tr>40)w.push('عرض الباية أكبر من 40 سم.');if(r>19)w.push('ارتفاع الباية أكبر من 19 سم، قد يكون متعباً.');
+var h='<div class="so"><p><b>عدد البايات:</b> '+n+'</p><p><b>ارتفاع كل باية:</b> '+r1(r)+' سم</p><p><b>عرض الباية:</b> '+r1(tr)+' سم</p><p><b>شطف الباية الوحدة:</b> '+f2(s)+' سم - '+f1(ch)+' ÷ '+n+' = '+f2(s)+'</p><p><b>طول الوتر:</b> '+f1(ch)+' سم - من أول باية لآخر باية، بدون الاستراحة</p>';
+if(yes){var fa=[];if(n1>0)fa.push([n1,n1*s]);if(n1<n)fa.push([n-n1,(n-n1)*s]);h+=fa.map(function(q,j){return '<p><b>'+(fa.length>1?(j?'الطلعة الثانية':'الطلعة الأولى'):'الطلعة')+':</b> '+q[0]+' باية - وتر '+r1(q[1])+' سم</p>'}).join('')+'<p><b>الاستراحة:</b> '+r1(PL)+' سم - '+(n1==0?'في أول الدرج (على الأرض)':n1==n?'في آخر الدرج (على ارتفاع '+r1(H)+' سم)':'عند ارتفاع '+r1(n1*r)+' سم')+'</p>'}
+h+=w.map(function(x){return '<p style="color:#fca5a5">⚠️ '+x+'</p>'}).join('')+'</div>';
+var chip=function(t,c){return '<span class="ch" style="border-right-color:'+c+'">'+t+'</span>'};
+var NS='xmlns="http://www.w3.org/2000/svg"',i;
+var xr=function(k){return k<=n1?k*tr:n1*tr+PL+(k-n1-1)*tr};
+var ml=Math.max(22,tr*.4+10),mr=Math.max(50,tr*.6+40),mt=34,fs=Math.max(10,Math.min(16,tr*.55)),X=function(x){return x+ml},Y=function(y){return H-y+mt};
+var pts=[[xr(1),0]];for(i=1;i<n;i++)pts.push([xr(i),i*r],[xr(i+1),i*r]);if(yes&&n1==n)pts.push([xr(n),H],[L,H],[L,0]);else pts.push([xr(n),0]);
+var poly=pts.map(function(q){return X(q[0])+','+Y(q[1])}).join(' ');
+var sv='<svg viewBox="0 0 '+(L+ml+mr)+' '+(H+mt+55)+'" '+NS+'>';
+sv+='<line x1="'+X(-tr*.3)+'" y1="'+Y(0)+'" x2="'+X(L+tr*.3)+'" y2="'+Y(0)+'" stroke="#111" stroke-width="2"/><polygon points="'+poly+'" fill="#d9d9d9" stroke="#111" stroke-width="2"/><line x1="'+X(xr(n))+'" y1="'+Y((n-1)*r)+'" x2="'+X(xr(n))+'" y2="'+Y(H)+'" stroke="#111" stroke-width="2"/>';
+var cl=function(x1,y1,x2,y2,v){var mx=(x1+x2)/2,my=(y1+y2)/2,ag=Math.atan2(y1-y2,x2-x1)*180/Math.PI;return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#e91e63" stroke-width="2.5" stroke-dasharray="6 5"/><text transform="rotate('+(-ag)+' '+mx+' '+my+')" x="'+mx+'" y="'+(my-9)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#e91e63" stroke="#fff" stroke-width="3" paint-order="stroke">الوتر '+v+' سم</text>'};
+if(n1>0)sv+=cl(X(0),Y(0),X(xr(n1)),Y(n1*r),f1(n1*s));if(n1<n)sv+=cl(X(xr(n1+1)-tr),Y(n1*r),X(xr(n)),Y(H),f1((n-n1)*s));
+for(i=1;i<=n;i++)sv+='<text x="'+X(xr(i)-tr/2)+'" y="'+(Y((i-.5)*r)-5)+'" text-anchor="middle" font-size="'+fs+'" font-weight="700" fill="#111">'+i+'</text>';
+if(n>=3){var bw=Math.max(4*tr,125),bh=Math.max(.7*r,20),bx=X(xr(3)-tr/2)-bw*.75,bt=Y(3.78*r),ly=Y(2.5*r)-fs-6;sv+='<rect x="'+bx+'" y="'+bt+'" width="'+bw+'" height="'+bh+'" rx="6" fill="#06b6d4" stroke="#111" stroke-width="1.5"/><text x="'+(bx+bw/2)+'" y="'+(bt+bh*.68)+'" text-anchor="middle" font-size="'+Math.min(bh*.6,13)+'" font-weight="700" fill="#fff">شطف باية وحدة '+f2(s)+' سم</text>';if(ly>bt+bh)sv+='<line x1="'+X(xr(3)-tr/2)+'" y1="'+(bt+bh)+'" x2="'+X(xr(3)-tr/2)+'" y2="'+ly+'" stroke="#06b6d4" stroke-width="2"/>'}
+sv+='<rect x="'+ml+'" y="3" width="250" height="22" rx="6" fill="#fde047" stroke="#111" stroke-width="1.5"/><text x="'+(ml+125)+'" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#111">باية وحدة: ارتفاع '+r1(r)+' سم - عرض '+r1(tr)+' سم</text>';
+var by=Y(0)+28,rx=X(L)+Math.max(18,tr*.6);
+sv+='<line x1="'+X(0)+'" y1="'+by+'" x2="'+X(L)+'" y2="'+by+'" stroke="#111" stroke-width="1.5"/><line x1="'+X(0)+'" y1="'+(by-5)+'" x2="'+X(0)+'" y2="'+(by+5)+'" stroke="#111" stroke-width="1.5"/><line x1="'+X(L)+'" y1="'+(by-5)+'" x2="'+X(L)+'" y2="'+(by+5)+'" stroke="#111" stroke-width="1.5"/><text x="'+X(L/2)+'" y="'+(by+17)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#111">الطول '+r1(L)+' سم</text>';
+sv+='<line x1="'+rx+'" y1="'+Y(H)+'" x2="'+rx+'" y2="'+Y(0)+'" stroke="#111" stroke-width="1.5"/><text transform="rotate(90 '+(rx+14)+' '+Y(H/2)+')" x="'+(rx+14)+'" y="'+Y(H/2)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#111">الارتفاع '+r1(H)+' سم</text></svg>';
+var side='<div class="wc"><h3>مخطط الدرج - من الجنب</h3>'+sv+'<div style="text-align:center;margin-top:8px">'+chip('الدرج - '+n+' باية','#999')+chip('الوتر '+f1(ch)+' سم - بس للبايات','#e91e63')+chip('الباية '+r1(tr)+' × '+r1(r)+' سم','#facc15')+chip('شطف باية وحدة '+f2(s)+' سم','#06b6d4')+'</div></div>';
+var tv='<svg viewBox="0 0 '+(L+40)+' 136" '+NS+'><text x="'+(L/2+20)+'" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#111">من فوق - كل شريط = باية وحدة</text>';
+var xa=0;for(i=1;i<=n;i++){var ld=yes&&i==n1+1,wk=ld?PL:tr,x0=20+xa;tv+='<rect x="'+x0+'" y="28" width="'+wk+'" height="60" fill="'+(ld?'#cfe8ff':'#ececec')+'" stroke="#111"/><text x="'+(x0+wk/2)+'" y="62" text-anchor="middle" font-size="'+(ld?12:fs)+'" font-weight="700" fill="#111">'+(ld?'استراحة':i)+'</text>';xa+=wk}
+if(yes&&n1==n)tv+='<rect x="'+(20+xa)+'" y="28" width="'+PL+'" height="60" fill="#cfe8ff" stroke="#111"/><text x="'+(20+xa+PL/2)+'" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="#111">استراحة</text>';
+tv+='<line x1="20" y1="100" x2="'+(L+20)+'" y2="100" stroke="#111" stroke-width="1.5"/><text x="'+(L/2+20)+'" y="115" text-anchor="middle" font-size="11" fill="#111">اتجاه الصعود - من 1 إلى '+n+'</text><text x="'+(L/2+20)+'" y="130" text-anchor="middle" font-size="11" fill="#111">الطول الكلي '+r1(L)+' سم - '+n+' باية × '+r1(tr)+' سم</text></svg>';
+var top='<div class="wc"><h3>مخطط الدرج - من فوق</h3>'+tv+'<div style="text-align:center;margin-top:8px">'+chip('باية '+r1(tr)+' سم عرض','#999')+chip('الطول '+r1(L)+' سم','#e91e63')+'</div><p style="color:#555;font-size:13px;text-align:center">اقرأ الأرقام من اليسار لليمين: 1 هي أول باية من الأسفل، و'+n+' هي آخر باية فوق.</p></div>';
+o.innerHTML=h+side+top}
+function pz(){var f=$('place').value=='f';$('pt').disabled=$('pb').disabled=!f;$('pt').style.opacity=$('pb').style.opacity=f?1:.4}
+$('place').addEventListener('change',pz);pz();
+function pr(w){document.body.className='p-'+w;window.print();setTimeout(function(){document.body.className=''},600)}
+</script>
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js');
+  }
+</script>
+</body>
+</html>
