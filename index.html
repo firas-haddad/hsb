@@ -60,7 +60,7 @@ svg{width:100%;max-height:260px;display:block;margin:0 auto}
 <label>قواطع أفقية (لكل فردة)<input id="rails" type="text" inputmode="numeric" placeholder="1"></label>
 <label>نقص من الجوانب (سم، لكل جانب)<input id="sc" type="text" inputmode="decimal" placeholder="1.5"></label>
 <label>نقص من المنتصف (سم)<input id="cc" type="text" inputmode="decimal" placeholder="2"></label>
-<label>نقص من الأعلى (سم)<input id="ct" type="text" inputmode="decimal" placeholder="0.5"></label>
+<input id="ct" type="hidden" value="0">
 <label>نقص من الأسفل (سم)<input id="cb" type="text" inputmode="decimal" placeholder="2"></label>
 <p class="hint" style="grid-column:1/-1;margin:0">القياس أعلاه هو فتحة الباب. يُنقص منه الجوانب والمنتصف (للفردتين فقط) ثم يُقسم، فيظهر قياس الفريم الصافي لكل فردة.</p>
 <label>واجهة بوري الإطار<select id="wf"><option value="w">العريضة للأمام</option><option value="n">الرفيعة للأمام</option></select></label>
@@ -98,7 +98,10 @@ svg{width:100%;max-height:260px;display:block;margin:0 auto}
 <section><div class="g" style="grid-template-columns:1fr">
 <label>الارتفاع الكلي (سم)<input id="stH" type="text" inputmode="decimal" placeholder="400"></label>
 <label>الطول المتوفر (سم)<input id="stL" type="text" inputmode="decimal" placeholder="450"></label>
-<label>ارتفاع الباية<select id="stR"><option value="14">14 سم</option><option value="15">15 سم</option><option value="16">16 سم</option><option value="17">17 سم</option><option value="18" selected>18 سم</option><option value="19">19 سم</option><option value="20">20 سم</option></select></label>
+<label>ارتفاع الباية<select id="stR"><option value="14">14 سم</option><option value="15">15 سم</option><option value="16">16 سم</option><option value="17">17 سم</option><option value="18" selected>18 سم</option><option value="19">19 سم
+  </option><option value="20">20 سم
+  </option><option value="21">21 سم
+  </option></select></label>
 <label>اكو استراحة؟<select id="stP"><option value="n">لا - درج مستمر</option><option value="y">نعم - مع استراحة</option></select></label>
 <div id="stPx" hidden><label>مكان الاستراحة<select id="stPP"><option value="m">منتصف الدرج</option><option value="f">في أول الدرج (على الأرض)</option><option value="l">في آخر الدرج (على الارتفاع الكامل)</option></select></label><label>طول الاستراحة (سم)<input id="stPL" type="text" inputmode="decimal" placeholder="100"></label></div>
 </div></section>
@@ -209,7 +212,7 @@ if(yes){if(!(PL>0)){bad('أدخل طول الاستراحة ثم اضغط احس
 var tr=yes?(L-PL)/(n1==n?n:n-1):L/n;if(!(tr>0)){bad('طول الاستراحة أكبر من الطول المتوفر.');return}
 var s=Math.sqrt(r*r+tr*tr),ch=n*s,w=[];
 if(tr<22)w.push('عرض الباية أقل من 22 سم، قد يكون الدرج ضيقاً.');if(tr>40)w.push('عرض الباية أكبر من 40 سم.');if(r>19)w.push('ارتفاع الباية أكبر من 19 سم، قد يكون متعباً.');
-var h='<div class="so"><p><b>عدد البايات:</b> '+n+'</p><p><b>ارتفاع كل باية:</b> '+r1(r)+' سم</p><p><b>عرض الباية:</b> '+r1(tr)+' سم</p><p><b>شطف الباية الوحدة:</b> '+f2(s)+' سم - '+f1(ch)+' ÷ '+n+' = '+f2(s)+'</p><p><b>طول الوتر:</b> '+f1(ch)+' سم - من أول باية لآخر باية، بدون الاستراحة</p>';
+var h='<div class="so"><p><b>عدد البايات:</b> '+(n-1)+'</p><p><b>عدد الفتحات:</b> '+n+'</p><p><b>ارتفاع كل باية:</b> '+r1(r)+' سم</p><p><b>عرض الباية:</b> '+r1(tr)+' سم</p><p><b>شطف الباية الوحدة:</b> '+f2(s)+' سم - '+f1(ch)+' ÷ '+n+' = '+f2(s)+'</p><p><b>طول الوتر:</b> '+f1(ch)+' سم - من أول باية لآخر باية، بدون الاستراحة</p>';
 if(yes){var fa=[];if(n1>0)fa.push([n1,n1*s]);if(n1<n)fa.push([n-n1,(n-n1)*s]);h+=fa.map(function(q,j){return '<p><b>'+(fa.length>1?(j?'الطلعة الثانية':'الطلعة الأولى'):'الطلعة')+':</b> '+q[0]+' باية - وتر '+r1(q[1])+' سم</p>'}).join('')+'<p><b>الاستراحة:</b> '+r1(PL)+' سم - '+(n1==0?'في أول الدرج (على الأرض)':n1==n?'في آخر الدرج (على ارتفاع '+r1(H)+' سم)':'عند ارتفاع '+r1(n1*r)+' سم')+'</p>'}
 h+=w.map(function(x){return '<p style="color:#fca5a5">⚠️ '+x+'</p>'}).join('')+'</div>';
 var chip=function(t,c){return '<span class="ch" style="border-right-color:'+c+'">'+t+'</span>'};
@@ -220,20 +223,20 @@ var pts=[[xr(1),0]];for(i=1;i<n;i++)pts.push([xr(i),i*r],[xr(i+1),i*r]);if(yes&&
 var poly=pts.map(function(q){return X(q[0])+','+Y(q[1])}).join(' ');
 var sv='<svg viewBox="0 0 '+(L+ml+mr)+' '+(H+mt+55)+'" '+NS+'>';
 sv+='<line x1="'+X(-tr*.3)+'" y1="'+Y(0)+'" x2="'+X(L+tr*.3)+'" y2="'+Y(0)+'" stroke="#111" stroke-width="2"/><polygon points="'+poly+'" fill="#d9d9d9" stroke="#111" stroke-width="2"/><line x1="'+X(xr(n))+'" y1="'+Y((n-1)*r)+'" x2="'+X(xr(n))+'" y2="'+Y(H)+'" stroke="#111" stroke-width="2"/>';
-var cl=function(x1,y1,x2,y2,v){var mx=(x1+x2)/2,my=(y1+y2)/2,ag=Math.atan2(y1-y2,x2-x1)*180/Math.PI;return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#e91e63" stroke-width="2.5" stroke-dasharray="6 5"/><text transform="rotate('+(-ag)+' '+mx+' '+my+')" x="'+mx+'" y="'+(my-9)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#e91e63" stroke="#fff" stroke-width="3" paint-order="stroke">الوتر '+v+' سم</text>'};
+var cl=function(x1,y1,x2,y2,v){var mx=(x1+x2)/2,my=(y1+y2)/2,ag=Math.atan2(y1-y2,x2-x1)*180/Math.PI;return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#e91e63" stroke-width="2.5" stroke-dasharray="6 5"/><text transform="rotate('+(-ag)+' '+mx+' '+my+')" x="'+mx+'" y="'+(my+34)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#e91e63" stroke="#d9d9d9" stroke-width="3" paint-order="stroke">الوتر '+v+' سم</text>'};
 if(n1>0)sv+=cl(X(0),Y(0),X(xr(n1)),Y(n1*r),f1(n1*s));if(n1<n)sv+=cl(X(xr(n1+1)-tr),Y(n1*r),X(xr(n)),Y(H),f1((n-n1)*s));
-for(i=1;i<=n;i++)sv+='<text x="'+X(xr(i)-tr/2)+'" y="'+(Y((i-.5)*r)-5)+'" text-anchor="middle" font-size="'+fs+'" font-weight="700" fill="#111">'+i+'</text>';
-if(n>=3){var bw=Math.max(4*tr,125),bh=Math.max(.7*r,20),bx=X(xr(3)-tr/2)-bw*.75,bt=Y(3.78*r),ly=Y(2.5*r)-fs-6;sv+='<rect x="'+bx+'" y="'+bt+'" width="'+bw+'" height="'+bh+'" rx="6" fill="#06b6d4" stroke="#111" stroke-width="1.5"/><text x="'+(bx+bw/2)+'" y="'+(bt+bh*.68)+'" text-anchor="middle" font-size="'+Math.min(bh*.6,13)+'" font-weight="700" fill="#fff">شطف باية وحدة '+f2(s)+' سم</text>';if(ly>bt+bh)sv+='<line x1="'+X(xr(3)-tr/2)+'" y1="'+(bt+bh)+'" x2="'+X(xr(3)-tr/2)+'" y2="'+ly+'" stroke="#06b6d4" stroke-width="2"/>'}
+for(i=1;i<n;i++)sv+='<text x="'+X(xr(i+1)-tr/2)+'" y="'+(Y((i+1)*r)-fs*.3)+'" text-anchor="middle" font-size="'+fs+'" font-weight="700" fill="#111">'+i+'</text>';
+if(n>=3){var bw=Math.max(8*tr,230),bh=Math.max(.9*r,30),bx=X(xr(3)-tr/2)-bw*.3,bt=Y(H*.62),ly=Y(3*r)-fs-6;sv+='<rect x="'+bx+'" y="'+bt+'" width="'+bw+'" height="'+bh+'" rx="6" fill="#06b6d4" stroke="#111" stroke-width="1.5"/><text x="'+(bx+bw/2)+'" y="'+(bt+bh*.68)+'" text-anchor="middle" font-size="'+Math.min(bh*.5,16)+'" font-weight="700" fill="#fff">شطف باية وحدة '+f2(s)+' سم</text>';if(ly>bt+bh)sv+='<line x1="'+X(xr(3)-tr/2)+'" y1="'+(bt+bh)+'" x2="'+X(xr(3)-tr/2)+'" y2="'+ly+'" stroke="#06b6d4" stroke-width="2"/>'}
 sv+='<rect x="'+ml+'" y="3" width="250" height="22" rx="6" fill="#fde047" stroke="#111" stroke-width="1.5"/><text x="'+(ml+125)+'" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#111">باية وحدة: ارتفاع '+r1(r)+' سم - عرض '+r1(tr)+' سم</text>';
 var by=Y(0)+28,rx=X(L)+Math.max(18,tr*.6);
 sv+='<line x1="'+X(0)+'" y1="'+by+'" x2="'+X(L)+'" y2="'+by+'" stroke="#111" stroke-width="1.5"/><line x1="'+X(0)+'" y1="'+(by-5)+'" x2="'+X(0)+'" y2="'+(by+5)+'" stroke="#111" stroke-width="1.5"/><line x1="'+X(L)+'" y1="'+(by-5)+'" x2="'+X(L)+'" y2="'+(by+5)+'" stroke="#111" stroke-width="1.5"/><text x="'+X(L/2)+'" y="'+(by+17)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#111">الطول '+r1(L)+' سم</text>';
 sv+='<line x1="'+rx+'" y1="'+Y(H)+'" x2="'+rx+'" y2="'+Y(0)+'" stroke="#111" stroke-width="1.5"/><text transform="rotate(90 '+(rx+14)+' '+Y(H/2)+')" x="'+(rx+14)+'" y="'+Y(H/2)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#111">الارتفاع '+r1(H)+' سم</text></svg>';
-var side='<div class="wc"><h3>مخطط الدرج - من الجنب</h3>'+sv+'<div style="text-align:center;margin-top:8px">'+chip('الدرج - '+n+' باية','#999')+chip('الوتر '+f1(ch)+' سم - بس للبايات','#e91e63')+chip('الباية '+r1(tr)+' × '+r1(r)+' سم','#facc15')+chip('شطف باية وحدة '+f2(s)+' سم','#06b6d4')+'</div></div>';
+var side='<div class="wc"><h3>مخطط الدرج - من الجنب</h3>'+sv+'<div style="text-align:center;margin-top:8px">'+chip('الدرج - '+(n-1)+' باية - '+n+' فتحة','#999')+chip('الوتر '+f1(ch)+' سم - بس للبايات','#e91e63')+chip('الباية '+r1(tr)+' × '+r1(r)+' سم','#facc15')+chip('شطف باية وحدة '+f2(s)+' سم','#06b6d4')+'</div></div>';
 var tv='<svg viewBox="0 0 '+(L+40)+' 136" '+NS+'><text x="'+(L/2+20)+'" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#111">من فوق - كل شريط = باية وحدة</text>';
-var xa=0;for(i=1;i<=n;i++){var ld=yes&&i==n1+1,wk=ld?PL:tr,x0=20+xa;tv+='<rect x="'+x0+'" y="28" width="'+wk+'" height="60" fill="'+(ld?'#cfe8ff':'#ececec')+'" stroke="#111"/><text x="'+(x0+wk/2)+'" y="62" text-anchor="middle" font-size="'+(ld?12:fs)+'" font-weight="700" fill="#111">'+(ld?'استراحة':i)+'</text>';xa+=wk}
+var xa=0;for(i=1;i<n;i++){var ld=yes&&i==n1+1,wk=ld?PL:tr,x0=20+xa;tv+='<rect x="'+x0+'" y="28" width="'+wk+'" height="60" fill="'+(ld?'#cfe8ff':'#ececec')+'" stroke="#111"/><text x="'+(x0+wk/2)+'" y="62" text-anchor="middle" font-size="'+(ld?12:fs)+'" font-weight="700" fill="#111">'+(ld?'استراحة':i)+'</text>';xa+=wk}
 if(yes&&n1==n)tv+='<rect x="'+(20+xa)+'" y="28" width="'+PL+'" height="60" fill="#cfe8ff" stroke="#111"/><text x="'+(20+xa+PL/2)+'" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="#111">استراحة</text>';
-tv+='<line x1="20" y1="100" x2="'+(L+20)+'" y2="100" stroke="#111" stroke-width="1.5"/><text x="'+(L/2+20)+'" y="115" text-anchor="middle" font-size="11" fill="#111">اتجاه الصعود - من 1 إلى '+n+'</text><text x="'+(L/2+20)+'" y="130" text-anchor="middle" font-size="11" fill="#111">الطول الكلي '+r1(L)+' سم - '+n+' باية × '+r1(tr)+' سم</text></svg>';
-var top='<div class="wc"><h3>مخطط الدرج - من فوق</h3>'+tv+'<div style="text-align:center;margin-top:8px">'+chip('باية '+r1(tr)+' سم عرض','#999')+chip('الطول '+r1(L)+' سم','#e91e63')+'</div><p style="color:#555;font-size:13px;text-align:center">اقرأ الأرقام من اليسار لليمين: 1 هي أول باية من الأسفل، و'+n+' هي آخر باية فوق.</p></div>';
+tv+='<line x1="20" y1="100" x2="'+(L+20)+'" y2="100" stroke="#111" stroke-width="1.5"/><text x="'+(L/2+20)+'" y="115" text-anchor="middle" font-size="11" fill="#111">اتجاه الصعود - من 1 إلى '+(n-1)+'</text><text x="'+(L/2+20)+'" y="130" text-anchor="middle" font-size="11" fill="#111">الطول الكلي '+r1(L)+' سم - '+(n-1)+' باية × '+r1(tr)+' سم</text></svg>';
+var top='<div class="wc"><h3>مخطط الدرج - من فوق</h3>'+tv+'<div style="text-align:center;margin-top:8px">'+chip('باية '+r1(tr)+' سم عرض','#999')+chip('الطول '+r1(L)+' سم','#e91e63')+'</div><p style="color:#555;font-size:13px;text-align:center">اقرأ الأرقام من اليسار لليمين: 1 هي أول باية من الأسفل، و'+(n-1)+' هي آخر باية فوق.</p></div>';
 o.innerHTML=h+side+top}
 function pz(){var f=$('place').value=='f';$('pt').disabled=$('pb').disabled=!f;$('pt').style.opacity=$('pb').style.opacity=f?1:.4}
 $('place').addEventListener('change',pz);pz();
